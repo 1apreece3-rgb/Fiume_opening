@@ -1,0 +1,16 @@
+{
+  "name": "Fiume Opening",
+  "short_name": "Opening",
+  "description": "Morning opening checklist for the Fiume front of house team.",
+  "id": "/Fiume_opening/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0c4a5e",
+  "icons": [
+    { "src": "icons/icon-192-op1.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512-op1.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512-op1.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

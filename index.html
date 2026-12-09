@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiume Opening Checklist</title>
+<meta name="theme-color" content="#0c4a5e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Opening">
+<link rel="manifest" href="manifest.webmanifest?v=1">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32-op1.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-op1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday work tool, calm and quick to use mid-shift
+   IDEA a kitchen order docket: a numbered ticket you work down and spike when done
+   PICTURE the docket header: big done-count and a progress bar that fills river blue to red when ready
+   COLOUR white ground, river blue #0c4a5e, tomato red #d7382b accent, soft blue-grey panels
+   TYPE Archivo 800 display + Inter text
+   LAYOUT one column docket up to 640px, sticky progress strip, big tap rows; same on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081a21);--ink:light-dark(#10181c,#eef4f6);--sub:light-dark(#55646b,#9fb3bb);--river:light-dark(#0c4a5e,#5fb4cf);--red:light-dark(#d7382b,#ff6b5c);--panel:light-dark(#eef5f7,#0f2a34);--line:light-dark(#d6e3e8,#1f3f4b);--done:light-dark(#8a979c,#6b8089)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0)}
+h1,h2{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--river);color:#fff;padding:20px max(16px,5vw) 18px}
+.wrap{max-width:640px;margin:0 auto}
+.top h1{font-size:clamp(30px,7vw,42px);line-height:1.05;font-weight:800}
+.top p{margin:6px 0 0;opacity:.85;font-size:15px}
+.meter{position:sticky;top:0;z-index:2;background:var(--river);color:#fff;padding:12px max(16px,5vw) 16px;border-bottom:4px solid var(--red)}
+.meter .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.count{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(40px,11vw,64px);line-height:1;white-space:nowrap}
+.count small{font-size:.4em;font-weight:500;opacity:.8}
+.state{font-weight:600;font-size:15px;white-space:nowrap}
+.bar{height:12px;background:rgba(255,255,255,.22);border-radius:6px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff;border-radius:6px;transition:width .35s ease,background .35s}
+.meter.ready .bar i{background:var(--red)}
+</style>
+<header class="top"><div class="wrap">
+<h1>Morning opening</h1>
+<p id="today">Fiume front of house</p>
+</div></header>
+<div class="meter" id="meter"><div class="wrap">
+<div class="row"><div class="count" id="count">0<small> / 0 done</small></div><div class="state" id="state">Let's get open</div></div>
+<div class="bar"><i id="fill"></i></div>
+</div></div>
+
+<style>
+main{padding:8px max(16px,5vw) 32px}
+.sec{margin-top:22px}
+.sec h2{font-size:22px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.sec h2 span{font:600 14px Inter,sans-serif;color:var(--sub);white-space:nowrap}
+.sec h2 span.all{color:var(--red)}
+ul{list-style:none;margin:0;padding:0}
+li{border-bottom:1px dashed var(--line)}
+.task{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;padding:14px 4px;min-height:56px;cursor:pointer;border-radius:8px}
+.task:hover{background:var(--panel)}
+.box{flex:none;width:30px;height:30px;border:2.5px solid var(--river);border-radius:7px;display:grid;place-items:center;margin-top:-2px;transition:background .2s}
+.box svg{width:18px;height:18px;opacity:0;transition:opacity .15s}
+.txt{flex:1;font-size:17px;line-height:1.4}
+.at{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+.task[aria-checked=true] .box{background:var(--river)}
+.task[aria-checked=true] .box svg{opacity:1}
+.task[aria-checked=true] .txt{color:var(--done);text-decoration:line-through;text-decoration-thickness:1.5px}
+.task[aria-checked=true] .at{text-decoration:none}
+</style>
+<main><div class="wrap">
+<div id="list"></div>
+
+<style>
+.ready{display:none;margin-top:28px;background:var(--red);color:#fff;border-radius:14px;padding:22px 20px}
+.ready.show{display:block}
+.ready h2{font-size:30px;line-height:1.05}
+.ready p{margin:6px 0 0}
+.foot{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:12px 16px;min-height:44px;font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--river)}
+.how{margin-top:28px;background:var(--panel);border-radius:14px;padding:18px 20px}
+.how h2{font-size:20px;font-weight:800}
+.how ul{margin-top:8px}
+.how li{border:0;padding:6px 0;font-size:15px}
+.how b{font-weight:600}
+.note{color:var(--sub);font-size:14px;margin-top:10px}
+</style>
+<section class="ready" id="ready" aria-live="polite"><h2>Ready to open</h2><p id="readyp">Everything's done.</p></section>
+<div class="foot">
+<button class="btn" id="undo" type="button" disabled>Undo last tick</button>
+<button class="btn" id="reset" type="button">Start again</button>
+</div>
+<section class="how">
+<h2>Put it on your phone</h2>
+<ul>
+<li><b>iPhone (Safari):</b> tap Share, then Add to Home Screen.</li>
+<li><b>Android (Chrome):</b> tap the three-dot menu, then Add to Home screen or Install app.</li>
+</ul>
+<p class="note">Ticks save on this phone only and clear themselves each new day.</p>
+</section>
+</div></main>
+
+<script>
+{
+const SECTIONS=[
+ {t:"Arrival",items:["Lights on","Heating on","Music on, at service volume","Turn the glass washer on. Put the plug and filters in, then the first tray inside while it heats and fills"]},
+ {t:"After arrival",items:["Put stock away as it arrives, continuously","Check the dessert fridge is full and take out any desserts that need stocking up","Sweep and mop the corridor from the kitchen to the front door, and the porch","Put brushes away, empty the mop buckets and put the mops away. Nothing left hanging around that customers don't need to see","Tidy around so the downstairs restaurant is clean and presentable for guests arriving","Entrance cleaned, door glass clear and mat clean"]},
+ {t:"Bar",items:["Coffee machine on, purged, and a test shot pulled and tasted","Fruit cut: lemons, limes, oranges, garnishes","Fridges stocked: soft drinks, beers, white and sparkling wine, mixers"]},
+ {t:"Toilets",items:["Check the toilets are clean, the floor is dry and they're flushed","Check the toilet roll is stocked, the soap dispensers are filled, and the air freshener is working, filled and has batteries in"]},
+ {t:"Know the day",items:["Check the downstairs layout is set for the first few lunch reservations","Check SevenRooms bookings and total covers"]}
+];
+const ids=[];SECTIONS.forEach((s,a)=>s.items.forEach((_,b)=>ids.push(a+"-"+b)));
+const TOTAL=ids.length;
+const d=new Date();
+const dayKey=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const KEY="fiume-open-"+dayKey;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const load=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let state=load(KEY)||{done:{},history:[]};
+try{localStorage.removeItem("fiume-open-name")}catch(e){}
+try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("fiume-open-20")&&k!==KEY)localStorage.removeItem(k)}}catch(e){}
+document.getElementById("today").textContent="Fiume front of house · "+d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+const tick='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+const fmt=t=>new Date(t).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+function render(){
+ document.getElementById("list").innerHTML=SECTIONS.map((s,a)=>{
+  const n=s.items.filter((_,b)=>state.done[a+"-"+b]).length;
+  return '<section class="sec"><h2>'+(a+1)+'. '+esc(s.t)+'<span class="'+(n===s.items.length?"all":"")+'">'+n+' of '+s.items.length+'</span></h2><ul>'+s.items.map((it,b)=>{
+   const id=a+"-"+b,v=state.done[id];
+   return '<li><button type="button" class="task" role="checkbox" aria-checked="'+(v?"true":"false")+'" data-id="'+id+'"><span class="box">'+tick+'</span><span class="txt">'+esc(it)+(v?'<span class="at">Done '+fmt(v)+'</span>':'')+'</span></button></li>'}).join("")+'</ul></section>'}).join("");
+ const done=ids.filter(i=>state.done[i]).length;
+ document.getElementById("count").innerHTML=done+'<small> / '+TOTAL+' done</small>';
+ document.getElementById("fill").style.width=(done/TOTAL*100)+"%";
+ const all=done===TOTAL;
+ document.getElementById("meter").classList.toggle("ready",all);
+ document.getElementById("state").textContent=all?"Ready to open":(done?(TOTAL-done)+" to go":"Let's get open");
+ const r=document.getElementById("ready");r.classList.toggle("show",all);
+ if(all){const last=Math.max(...ids.map(i=>state.done[i]));document.getElementById("readyp").textContent="All "+TOTAL+" tasks done at "+fmt(last)+"."}
+ document.getElementById("undo").disabled=!state.history.length;
+}
+document.getElementById("list").addEventListener("click",e=>{
+ const b=e.target.closest(".task");if(!b)return;
+ const id=b.dataset.id;
+ state.history.push({id,prev:state.done[id]||null});
+ if(state.history.length>50)state.history.shift();
+ if(state.done[id])delete state.done[id];else state.done[id]=Date.now();
+ save(KEY,state);render();
+ const nb=document.querySelector('.task[data-id="'+id+'"]');if(nb)nb.focus();
+});
+document.getElementById("undo").addEventListener("click",()=>{
+ const h=state.history.pop();if(!h)return;
+ if(h.prev)state.done[h.id]=h.prev;else delete state.done[h.id];
+ save(KEY,state);render();
+});
+const reset=document.getElementById("reset");let armed=false,timer;
+reset.addEventListener("click",()=>{
+ if(!armed){armed=true;reset.textContent="Tap again to clear all ticks";timer=setTimeout(()=>{armed=false;reset.textContent="Start again"},3000);return}
+ clearTimeout(timer);armed=false;reset.textContent="Start again";
+ state={done:{},history:[]};save(KEY,state);render();
+});
+render();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{})})}
+}
+</script>
+</body>
+</html>
